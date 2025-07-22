@@ -48,7 +48,6 @@
   <xs:element name="checkpoint" type="waypointType"/>
   <!-- neutralization was icluded as attribute on timedWaypointType. Kept here for retro-compatibility -->
   <xs:element name="neutralization" type="timeType"/>
-  <!-- DEPRECATION WARNING: "neutralization" should be renamed to "sn" at next major version.-->
   <!--dn:   neutralization zone 
       dnz:  neutralization zone with speed zone
       fn:   end of neutralization zone
