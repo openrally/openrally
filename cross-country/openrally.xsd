@@ -56,6 +56,36 @@
   <!-- Instruct consumer to allow display of GPS coords for this WPT -->
   <xs:element name="show_coordinates" type="markerType"/>
 
+  <!-- Opening-crew road book modification markers (FIA Appendix, Art. 5.7).
+       Set by the opening crew to flag a note the competitors' book does not match. -->
+  <xs:element name="modif" type="markerType"/>
+  <xs:element name="newnote" type="markerType"/>
+
+  <!-- Zone controls: the time controls at the entrance and exit of a zone.
+
+       The FIA defines exactly three zones this way - each "with a time control at its
+       entrance and exit":
+         Art. 2.18  regroup
+         Art. 57.3  service park
+         Art. 60    tyre fitting zone (TFZ)
+       and Art. 2.20 makes it structural: a section of the rally is each part separated
+       by a regroup.
+
+       These are TIME CONTROLS, so the waypoint also carries <timecontrol/>; the marker
+       below says which boundary of which zone it is. Appendix I supports this - it lists
+       "TC at Service Park Entrance/Exit" as control types drawn with ordinary TC signs,
+       and gives regroup no sign of its own.
+
+       More than one may appear on a single waypoint, because one physical control is
+       frequently both an exit and an entrance (WRC Japan 2022 itinerary, TC 4B:
+       "Regroup OUT / Service IN"). -->
+  <xs:element name="regroup_in" type="markerType"/>
+  <xs:element name="regroup_out" type="markerType"/>
+  <xs:element name="service_in" type="markerType"/>
+  <xs:element name="service_out" type="markerType"/>
+  <xs:element name="tfz_in" type="markerType"/>
+  <xs:element name="tfz_out" type="markerType"/>
+
 <!-- Transfer Sections-->
   <xs:element name="dt" type="waypointType"/>
   <xs:element name="ft" type="waypointType"/>
