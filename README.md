@@ -6,6 +6,11 @@ Except where otherwise noted, content on this site is licensed under a Creative 
 ## What is OpenRally?
 OpenRally is a community standard for electronic exchange of rally information. It is owned and maintained by those who choose to collaborate.
 
+OpenRally preserves route data and the author's navigation instructions across applications and devices. Each application chooses how to present them.
+
+- [Contributing to OpenRally](CONTRIBUTING.md) describes the five tests for proposed changes and how to assess compatibility.
+- [Implementing OpenRally readers and writers](CONSUMERS.md) covers version support, handling unsupported features, and automated testing of exported files.
+
 ## Release Notes:
 
 ### v1.0.2:
@@ -59,13 +64,13 @@ GPX was designed with extensibility in mind.
 It's true that XML *can* be more verbose than a binary format. However, once image data for tulips and notes fields are included, the weight of the XML text is negligible. Keep in mind, this is an *interchange* format, not the required format for storage or network transfer, which are entirely in the domain of the user. As an interchange format, ease of use is paramount.
 
 ## Implementation notes
-Authors of software which are consuming OpenRally GPX files should inspect the version of the schema specified in the GPX document. Parsing should be according to the version specified. We will implement http://semver.org versioning as of v1.0.0.
+OpenRally follows [Semantic Versioning](https://semver.org/) from 1.0.0 onward. Pin your application to a tested release and read the OpenRally version from the XML namespace. Patch differences normally need no prompt. See [how to handle version differences](CONSUMERS.md#decide-whether-to-proceed).
 
 ## Examples
-Check out cross-country/example.gpx and cross-country/openrally.xsd for the latest specification
+For a consistent example and schema, use the [cross-country files from the same release](https://github.com/openrally/openrally/tree/v1.0.2/cross-country). The development branch may contain unreleased changes.
 
 ## Testing/validation
-Please test and validate using xmllint.
+Use `xmllint` to validate the repository examples. Applications that write OpenRally files should also [validate their own output before release](CONSUMERS.md#test-your-exports-before-release).
 
 ```
 $ cd cross-country
