@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenRally — Open Rally Data Standard</title>
+    <style>
+        :root {
+            --bg: #0f1115;
+            --surface: #181b22;
+            --border: #2a2f3d;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 1.15rem 0;
+            background: rgba(15, 17, 21, 0.9);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .hero {
+            padding: 4.5rem 0 3.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(249, 115, 22, 0.14);
+            color: var(--accent);
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1.15;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 1.125rem;
+            max-width: 680px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--muted);
+            text-decoration: none;
+        }
+
+        section {
+            padding: 3.25rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+
+        .card p,
+        .card li {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            padding-left: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .card li {
+            margin-bottom: 0.35rem;
+        }
+
+        .release-date {
+            font-size: 0.82rem;
+            color: var(--muted);
+            opacity: 0.8;
+            margin-left: 0.35rem;
+        }
+
+        pre {
+            background: #0b0d10;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            color: #e5e7eb;
+            margin-top: 0.75rem;
+        }
+
+        .pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 0.85rem;
+        }
+
+        .pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: var(--text);
+        }
+
+        footer {
+            padding: 2.5rem 0;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a href="#" class="brand">Open<span>Rally</span></a>
+            <nav class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#releases">Releases</a>
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="xsd.html">XSD Schemas</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="overview">
+            <div class="container">
+                <h1>Digital Roadbook Interoperability for Rally Racing</h1>
+                <p>
+                    OpenRally is an open, community-driven GPX extension standard for exchanging rally roadbooks,
+                    waypoints, and embedded tulip icons across creation tools and cockpit hardware.
+                </p>
+                <div class="cta-group">
+                    <a href="xsd.html" class="btn btn-primary">Browse XSD Schemas</a>
+                    <a href="https://github.com/openrally/openrally" class="btn btn-secondary" target="_blank"
+                        rel="noopener">View on GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="releases">
+            <div class="container">
+                <h2>Specification &amp; Releases</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Cross-Country</h3>
+                        <ul id="crosscountry-releases">
+                            <li>Loading releases from GitHub...</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Road Rally Draft</h3>
+                        <ul>
+                            <li>Road rally specifications remain in early development on the <a
+                                    href="https://github.com" target="_blank"
+                                    rel="noopener">v0.3-DRAFT branch</a>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ecosystem">
+            <div class="container">
+                <h2>Compatible Tools &amp; Collaborators</h2>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Roadbook Software</h3>
+                        <ul>
+                            <li>Rally Navigator</li>
+                            <li>RiverNotes</li>
+                            <li>Tulip</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Navigation Hardware &amp; Apps</h3>
+                        <ul>
+                            <li>TowerOne</li>
+                            <li>Rally Comp</li>
+                            <li>RallyBlitz</li>
+                            <li>F2R &gamma;1000</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 1.75rem;">Project Collaborators</h3>
+                <p style="color: var(--muted); font-size: 0.95rem;">
+                    Developed openly by 12 rally software, hardware, and race organizations (in order of joining):
+                </p>
+                <div class="pill-list">
+                    <span class="pill">ICO Racing</span>
+                    <span class="pill">Rally Navigator</span>
+                    <span class="pill">CoMaster</span>
+                    <span class="pill">F2R</span>
+                    <span class="pill">Rally Comp</span>
+                    <span class="pill">Amageza Rally</span>
+                    <span class="pill">Hog Wild Racing</span>
+                    <span class="pill">R3 - Roadbook Rally Raid</span>
+                    <span class="pill">Tulip</span>
+                    <span class="pill">Rally Blitz</span>
+                    <span class="pill">RiverNotes</span>
+                    <span class="pill">TerraPirata</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-flex">
+            <div>
+                Licensed under <a href="https://creativecommons.org" target="_blank"
+                    rel="noopener">CC BY 4.0</a> •
+                OpenRally Community
+            </div>
+            <div>
+                <a href="xsd.html">XSD Schemas</a> &nbsp;·&nbsp;
+                <a href="https://github.com/openrally/openrally" target="_blank" rel="noopener">GitHub Repository</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        async function loadCrossCountryReleases() {
+            const listEl = document.getElementById('crosscountry-releases');
+            const repo = 'openrally/openrally';
+
+            try {
+                // 1. Try fetching official GitHub Releases first
+                const relRes = await fetch(`https://api.github.com/repos/${repo}/releases`);
+                if (!relRes.ok) throw new Error('Failed to fetch releases');
+                const releases = await relRes.json();
+                console.log(releases);
+
+                // Filter out road-rally draft releases if any exist
+                const ccReleases = releases.filter(
+                    r => !r.tag_name.toLowerCase().includes('draft') && !r.name?.toLowerCase().includes('road')
+                );
+
+                if (ccReleases.length > 0) {
+                    listEl.innerHTML = ccReleases.map(rel => {
+                        const label = rel.name && rel.name.trim() !== '' ? rel.name : rel.tag_name;
+                        const date = rel.published_at
+                            ? new Date(rel.published_at).toLocaleDateString(undefined, { year: 'numeric', month: 'short' })
+                            : '';
+                        return `<li>
+                            <a href="${rel.html_url}" target="_blank" rel="noopener">${label}</a>
+                            ${date ? `<span class="release-date">(${date})</span>` : ''}
+                        </li>`;
+                    }).join('');
+                    return;
+                }
+
+                throw new Error('No releases or tags found');
+            } catch (err) {
+                // 3. Static fallback if offline or GitHub API rate-limited
+                listEl.innerHTML = 'Error: Could not fetch releases';
+            }
+        }
+
+        loadCrossCountryReleases();
+    </script>
+</body>
+
+</html>
