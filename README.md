@@ -1,7 +1,9 @@
 # OpenRally.org
 OpenRally.org - Establishing Rally Interoperability Standards For The World Ahead
 
-Except where otherwise noted, content on this site is licensed under a Creative Commons Attribution 4.0 International license
+Except where otherwise noted, content on this site is licensed under a Creative Commons Attribution 4.0 International License.
+You should have received a copy of the license along with this work. If not,
+see <https://creativecommons.org/licenses/by/4.0/>.
 
 ## What is OpenRally?
 OpenRally is a community standard for electronic exchange of rally information. It is owned and maintained by those who choose to collaborate.
