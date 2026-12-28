@@ -38,15 +38,15 @@ jobs:
             git checkout $tag
             
             # Create directories for this tag
-            mkdir -p "docs/$tag/common"
-            mkdir -p "docs/$tag/cross-country"
+            mkdir -p "docs/xmlschemas/GpxExtensions/$tag/common"
+            mkdir -p "docs/xmlschemas/GpxExtensions/$tag/cross-country"
             
             # Copy XSD files from common and cross-country as they were at this tag
             if [ -d "common" ]; then
-              cp common/*.xsd "docs/$tag/common/" 2>/dev/null || true
+              cp common/*.xsd "docs/xmlschemas/GpxExtensions/$tag/common/" 2>/dev/null || true
             fi
             if [ -d "cross-country" ]; then
-              cp cross-country/*.xsd "docs/$tag/cross-country/" 2>/dev/null || true
+              cp cross-country/*.xsd "docs/xmlschemas/GpxExtensions/$tag/cross-country/" 2>/dev/null || true
             fi
           done
           
@@ -58,7 +58,7 @@ jobs:
           # Get tags matching semantic versioning (vX.Y.Z)
           git fetch --tags
           tags=$(git tag -l | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$')
-          echo '<!DOCTYPE html>
+          echo '<!DOCTYPE html>homepage
           <html lang="en">
           <head>
             <meta charset="UTF-8">
@@ -88,8 +88,8 @@ jobs:
             echo "  <tr>" >> docs/index.html
             echo "    <td>$tag</td>" >> docs/index.html
             echo "    <td>" >> docs/index.html
-            if [ -d "docs/$tag/common" ]; then
-              for file in docs/$tag/common/*.xsd; do
+            if [ -d "docs/xmlschemas/GpxExtensions/$tag/common" ]; then
+              for file in docs/xmlschemas/GpxExtensions/$tag/common/*.xsd; do
                 if [ -f "$file" ]; then
                   filename=$(basename "$file")
                   echo "      <a href=\"$tag/common/$filename\">$filename</a><br>" >> docs/index.html
@@ -98,8 +98,8 @@ jobs:
             fi
             echo "    </td>" >> docs/index.html
             echo "    <td>" >> docs/index.html
-            if [ -d "docs/$tag/cross-country" ]; then
-              for file in docs/$tag/cross-country/*.xsd; do
+            if [ -d "docs/xmlschemas/GpxExtensions/$tag/cross-country" ]; then
+              for file in docs/xmlschemas/GpxExtensions/$tag/cross-country/*.xsd; do
                 if [ -f "$file" ]; then
                   filename=$(basename "$file")
                   echo "      <a href=\"$tag/cross-country/$filename\">$filename</a><br>" >> docs/index.html
