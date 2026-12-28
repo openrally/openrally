@@ -8,6 +8,10 @@
     <extensions>
       <openrally:units>metric</openrally:units>
       <openrally:distance>33.86</openrally:distance>
+      <!-- v1.0.3 -->
+      <openrally:format>cross_country</openrally:format>
+      <openrally:stage_info>Stage 3: dunes, then the river crossing</openrally:stage_info>
+      <openrally:fuel_range>180</openrally:fuel_range>
     </extensions>
   </metadata>
 
@@ -175,6 +179,65 @@
           <text>SVG Example</text>
         </svg>
         ]]>      </openrally:notes>
+    </extensions>
+  </wpt>
+
+  <!-- v1.0.3: a WPM with its penalty, 15 minutes (900 seconds), after the danger level -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>80</openrally:distance>
+      <openrally:wpm open="1000" clear="50"/>
+      <openrally:danger>2</openrally:danger>
+      <openrally:penalty control="wpm">900</openrally:penalty>
+    </extensions>
+  </wpt>
+
+  <!-- v1.0.3: one time control that is both a regroup's exit and a service's entrance -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>81</openrally:distance>
+      <openrally:timecontrol/>
+      <openrally:regroup_out/>
+      <openrally:service_in/>
+      <openrally:penalty control="tc">18000</openrally:penalty>
+    </extensions>
+  </wpt>
+
+  <!-- v1.0.3: a transfer with 10 minutes (600 seconds) allowed, and a neutralization with its radii -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>82</openrally:distance>
+      <openrally:dt open="1000" clear="90" time="600"/>
+    </extensions>
+  </wpt>
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>83</openrally:distance>
+      <openrally:neutralization open="1000" clear="90">600</openrally:neutralization>
+    </extensions>
+  </wpt>
+
+  <!-- v1.0.3: a precise waypoint the roadbook does not print -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>84</openrally:distance>
+      <openrally:wpp open="100" clear="20" show="false"/>
+    </extensions>
+  </wpt>
+
+  <!-- v1.0.3: the opening crew's marks, and markers from the icon library -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>85</openrally:distance>
+      <openrally:modif/>
+      <openrally:assistance/>
+    </extensions>
+  </wpt>
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>86</openrally:distance>
+      <openrally:newnote/>
+      <openrally:wpe open="1000" clear="50"/>
     </extensions>
   </wpt>
 
