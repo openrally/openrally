@@ -17,12 +17,11 @@ so files already in use validate as they are.
   schema and adds `distance_partial`, `distance_regress`, `gravel_line`, `in_ss`,
   `ss_distance_regress`, `section_header` and `signal_strength`
 * New route tags, in the metadata: `format` (`road_rally` or `cross_country`), `wide`,
-  `stage_info`, `fuel_range`, `elevation_profile`, `outofsequence_summary`
+  `stage_info`, `fuel_range`, `elevation_profile`
 * Control penalties: `<penalty control="wpm">900</penalty>`, in seconds, one per control on the waypoint
 * Zone controls: `regroup`, `service`, `flexi_service`, `tfz`, `parc_ferme` and `technical_zone`,
   each `_in` and `_out`, on the time control at the zone's entrance or exit
 * Opening crew's road book marks: `modif` and `newnote`
-* `outofsequence` on a waypoint whose control zone overlaps one out of sequence
 * `dt` takes `time` (seconds allowed); `neutralization` takes `open` and `clear`; `wpp` takes `show`
 * Markers from roadbook icon libraries: `assistance`, `tyre_marking`, `radio`, `marshal`,
   `parking`, `tow`, `tow_truck`, `user_notes`, `waiting_for_restart`, `stop_for_restart`,

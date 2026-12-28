@@ -12,7 +12,6 @@
       <openrally:format>cross_country</openrally:format>
       <openrally:stage_info>Stage 3: dunes, then the river crossing</openrally:stage_info>
       <openrally:fuel_range>180</openrally:fuel_range>
-      <openrally:outofsequence_summary>12,14</openrally:outofsequence_summary>
     </extensions>
   </metadata>
 
@@ -239,7 +238,6 @@
       <openrally:distance>86</openrally:distance>
       <openrally:newnote/>
       <openrally:wpe open="1000" clear="50"/>
-      <openrally:outofsequence>14</openrally:outofsequence>
     </extensions>
   </wpt>
 

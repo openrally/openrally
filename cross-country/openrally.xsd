@@ -24,10 +24,6 @@
   <xs:element name="fuel_range" type="distanceType"/>
   <!-- The stage's elevation profile: an SVG image, base64 encoded. -->
   <xs:element name="elevation_profile" type="xs:base64Binary"/>
-  <!-- Every waypoint (numbered from 1, in file order) whose control zone overlaps a control that
-       is not next to it in the sequence, comma separated: "1,6,9,10,15". Each such waypoint also
-       carries "outofsequence". -->
-  <xs:element name="outofsequence_summary" type="waypointListType"/>
   <!--
   Duplicate of "cap" <xs:element name="capheading" type="markerType"/>
   Replaced by "danger" <xs:element name="onedanger" type="markerType"/>
@@ -119,11 +115,6 @@
        single duration (a stage's own penalty, "15' + 2x zone time" with no zone time) has none.
        Written after "danger". -->
   <xs:element name="penalty" type="penaltyType"/>
-
-  <!-- This waypoint's control zone overlaps those of these other waypoints (numbered from 1, in
-       file order), which are not next to it in the sequence: a device should not let reaching one
-       validate the other. Listed in "outofsequence_summary" too. -->
-  <xs:element name="outofsequence" type="waypointListType"/>
 
 <!-- Transfer Sections-->
   <xs:element name="dt" type="transferType"/>
@@ -262,13 +253,6 @@
     <xs:restriction base="xs:NMTOKEN">
       <xs:enumeration value="road_rally"/>
       <xs:enumeration value="cross_country"/>
-    </xs:restriction>
-  </xs:simpleType>
-
-  <!-- Waypoint numbers, from 1 in file order, comma separated. -->
-  <xs:simpleType name="waypointListType">
-    <xs:restriction base="xs:string">
-      <xs:pattern value="[1-9][0-9]*(,[1-9][0-9]*)*"/>
     </xs:restriction>
   </xs:simpleType>
 
