@@ -9,6 +9,25 @@
   <xs:element name="distance" type="distanceType"/>
   <xs:element name="danger" type="dangerType"/>
   <xs:element name="cap" type="capType"/>
+
+  <!-- Route-level elements, written once in <gpx><metadata><extensions>, beside "units" and
+       "distance" (v1.0.3). -->
+  <!-- The kind of roadbook: "road_rally" or "cross_country". A road rally file also uses the
+       road rally schema (../road-rally/openrally.xsd). -->
+  <xs:element name="format" type="formatType"/>
+  <!-- "true" for a roadbook laid out in the wide FIA Dakar format. -->
+  <xs:element name="wide" type="xs:boolean"/>
+  <!-- The stage's description, as plain text. -->
+  <xs:element name="stage_info" type="xs:string"/>
+  <!-- The longest distance between two fuel points (the start and the finish count as ends), in
+       the route's units, so a crew can check the vehicle's range. -->
+  <xs:element name="fuel_range" type="distanceType"/>
+  <!-- The stage's elevation profile: an SVG image, base64 encoded. -->
+  <xs:element name="elevation_profile" type="xs:base64Binary"/>
+  <!-- Every waypoint (numbered from 1, in file order) whose control zone overlaps a control that
+       is not next to it in the sequence, comma separated: "1,6,9,10,15". Each such waypoint also
+       carries "outofsequence". -->
+  <xs:element name="outofsequence_summary" type="waypointListType"/>
   <!--
   Duplicate of "cap" <xs:element name="capheading" type="markerType"/>
   Replaced by "danger" <xs:element name="onedanger" type="markerType"/>
@@ -33,7 +52,7 @@
   <xs:element name="wps" type="waypointType"/>
   <xs:element name="wpc" type="waypointType"/>
   <xs:element name="wpv" type="waypointType"/>
-  <xs:element name="wpp" type="waypointType"/>
+  <xs:element name="wpp" type="wppType"/>
   <xs:element name="wpn" type="waypointType"/>
   <!--
   Duplicate of "wpe" <xs:element name="waypointeclipse" type="markerType"/>
@@ -46,7 +65,7 @@
   <!-- other control points -->
   <xs:element name="stop" type="timeType" default="0"/>
   <xs:element name="checkpoint" type="waypointType"/>
-  <xs:element name="neutralization" type="timeType"/>
+  <xs:element name="neutralization" type="neutralizationType"/>
   <!-- DEPRECATION WARNING: "neutralization" should be renamed to "sn" at next major version.-->
   <xs:element name="fn" type="waypointType"/>
   <xs:element name="timecontrol" type="timeLimitType"/>
@@ -86,8 +105,28 @@
   <xs:element name="tfz_in" type="markerType"/>
   <xs:element name="tfz_out" type="markerType"/>
 
+  <!-- The other zones Rally Navigator's control zones mark the same way (v1.0.3): a flexi
+       service, a parc ferme, and a technical zone (scrutineering, refuelling). -->
+  <xs:element name="flexi_service_in" type="markerType"/>
+  <xs:element name="flexi_service_out" type="markerType"/>
+  <xs:element name="parc_ferme_in" type="markerType"/>
+  <xs:element name="parc_ferme_out" type="markerType"/>
+  <xs:element name="technical_zone_in" type="markerType"/>
+  <xs:element name="technical_zone_out" type="markerType"/>
+
+  <!-- What missing a control on this waypoint costs, in whole seconds ("900" is 15 minutes), one
+       element per control: <penalty control="wpm">900</penalty>. A control whose penalty is not a
+       single duration (a stage's own penalty, "15' + 2x zone time" with no zone time) has none.
+       Written after "danger". -->
+  <xs:element name="penalty" type="penaltyType"/>
+
+  <!-- This waypoint's control zone overlaps those of these other waypoints (numbered from 1, in
+       file order), which are not next to it in the sequence: a device should not let reaching one
+       validate the other. Listed in "outofsequence_summary" too. -->
+  <xs:element name="outofsequence" type="waypointListType"/>
+
 <!-- Transfer Sections-->
-  <xs:element name="dt" type="waypointType"/>
+  <xs:element name="dt" type="transferType"/>
   <xs:element name="ft" type="waypointType"/>
 
   <!--
@@ -124,6 +163,31 @@
   <xs:element name="village" type="markerType"/>
   -->
 
+  <!--
+  Markers from roadbook icon libraries (v1.0.3). Each marks the waypoint with what the icon in
+  its tulip or notes shows; they carry no value. Some are road rally's, but a roadbook editor may
+  let either discipline use any icon, so both schemas accept them.
+  -->
+  <xs:element name="assistance" type="markerType"/>
+  <xs:element name="tyre_marking" type="markerType"/>
+  <xs:element name="radio" type="markerType"/>
+  <xs:element name="marshal" type="markerType"/>
+  <xs:element name="parking" type="markerType"/>
+  <xs:element name="tow" type="markerType"/>
+  <xs:element name="tow_truck" type="markerType"/>
+  <xs:element name="user_notes" type="markerType"/>
+  <xs:element name="waiting_for_restart" type="markerType"/>
+  <xs:element name="stop_for_restart" type="markerType"/>
+  <xs:element name="slow_zone" type="markerType"/>
+  <xs:element name="spectator_zone" type="markerType"/>
+  <xs:element name="chicane_left" type="markerType"/>
+  <xs:element name="chicane_right" type="markerType"/>
+  <xs:element name="virtual_chicane" type="markerType"/>
+  <!-- A posted speed limit sign. The limit a competitor must keep is "speed". -->
+  <xs:element name="speed_limit_30" type="markerType"/>
+  <xs:element name="speed_limit_50" type="markerType"/>
+  <xs:element name="speed_limit_70" type="markerType"/>
+
   <!-- data types -->
   <xs:complexType name="waypointType">
     <xs:simpleContent>
@@ -134,6 +198,79 @@
       </xs:extension>
     </xs:simpleContent>
   </xs:complexType>
+
+  <!-- WPP: a precise waypoint. "show" says whether the roadbook prints it. -->
+  <xs:complexType name="wppType">
+    <xs:simpleContent>
+      <xs:extension base="waypointType">
+        <xs:attribute type="xs:boolean" name="show"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- DT: the start of a transfer. "time" is the time allowed for it, in seconds. -->
+  <xs:complexType name="transferType">
+    <xs:simpleContent>
+      <xs:extension base="waypointType">
+        <xs:attribute type="timeType" name="time"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- The neutralization's time in seconds, with the waypoint's zone radii (v1.0.3). -->
+  <xs:complexType name="neutralizationType">
+    <xs:simpleContent>
+      <xs:extension base="timeType">
+        <xs:attribute type="xs:positiveInteger" name="open"/>
+        <xs:attribute type="xs:positiveInteger" name="clear"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="penaltyType">
+    <xs:simpleContent>
+      <xs:extension base="timeType">
+        <xs:attribute type="controlCodeType" name="control" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <!-- A control's code, in lower case. "cp" is a checkpoint, "dn" a neutralization's start. -->
+  <xs:simpleType name="controlCodeType">
+    <xs:restriction base="xs:NMTOKEN">
+      <xs:enumeration value="tc"/>
+      <xs:enumeration value="dss"/>
+      <xs:enumeration value="ass"/>
+      <xs:enumeration value="wpe"/>
+      <xs:enumeration value="wpm"/>
+      <xs:enumeration value="wps"/>
+      <xs:enumeration value="wpc"/>
+      <xs:enumeration value="wpn"/>
+      <xs:enumeration value="wpv"/>
+      <xs:enumeration value="wpp"/>
+      <xs:enumeration value="cp"/>
+      <xs:enumeration value="dn"/>
+      <xs:enumeration value="dt"/>
+      <xs:enumeration value="fn"/>
+      <xs:enumeration value="ft"/>
+      <xs:enumeration value="dz"/>
+      <xs:enumeration value="fz"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="formatType">
+    <xs:restriction base="xs:NMTOKEN">
+      <xs:enumeration value="road_rally"/>
+      <xs:enumeration value="cross_country"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Waypoint numbers, from 1 in file order, comma separated. -->
+  <xs:simpleType name="waypointListType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[1-9][0-9]*(,[1-9][0-9]*)*"/>
+    </xs:restriction>
+  </xs:simpleType>
 
   <xs:complexType name="namedType">
     <xs:simpleContent>
@@ -146,6 +283,8 @@
   <xs:simpleType name="unitsType">
     <xs:restriction base="xs:NMTOKEN">
       <xs:enumeration value="metric"/>
+      <xs:enumeration value="statute"/>
+      <!-- "statue" is a misspelling kept so files written to it still validate. Write "statute". -->
       <xs:enumeration value="statue"/>
     </xs:restriction>
   </xs:simpleType>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" creator="YOUR APPLICATION NAME HERE" version="1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:openrally="http://www.openrally.org/xmlschemas/GpxExtensions/v1.0.3" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd
+                      http://www.openrally.org/xmlschemas/GpxExtensions/v1.0.3 openrally.xsd">
+
+  <!-- A road rally file: the cross-country tags, plus the road rally ones (road-rally/openrally.xsd). -->
+  <metadata>
+    <extensions>
+      <openrally:units>metric</openrally:units>
+      <openrally:distance>27.32</openrally:distance>
+      <openrally:format>road_rally</openrally:format>
+    </extensions>
+  </metadata>
+
+  <!-- The start of a road section (a transit) from TC 1 to TC 2: 10.55 km in 15 minutes -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>0</openrally:distance>
+      <openrally:distance_partial>0.00</openrally:distance_partial>
+      <openrally:distance_regress>10.55</openrally:distance_regress>
+      <openrally:gravel_line top="0" bottom="0"/>
+      <openrally:section_header transit="true" name="" ssNum="" ssDist="" average="42.20" distance="10.55" time="15" day="1" section="1" tcFrom="1 Service Out" tcTo="2 Turtle Sprint"/>
+      <openrally:cap>45</openrally:cap>
+      <openrally:timecontrol/>
+      <openrally:service_out/>
+    </extensions>
+  </wpt>
+
+  <!-- Along the road section: a posted speed limit, the road turning to gravel -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>4.20</openrally:distance>
+      <openrally:distance_partial>4.20</openrally:distance_partial>
+      <openrally:distance_regress>6.35</openrally:distance_regress>
+      <openrally:gravel_line top="0" bottom="1"/>
+      <openrally:cap>120</openrally:cap>
+      <openrally:speed_limit_50/>
+    </extensions>
+  </wpt>
+
+  <!-- TC 2, and the start of special stage 9, "Turtle Sprint": 16.77 km, the section 16.77 km in 20 minutes -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>10.55</openrally:distance>
+      <openrally:distance_partial>6.35</openrally:distance_partial>
+      <openrally:distance_regress>16.77</openrally:distance_regress>
+      <openrally:gravel_line top="1" bottom="1"/>
+      <openrally:in_ss/>
+      <openrally:ss_distance_regress>16.77</openrally:ss_distance_regress>
+      <openrally:section_header transit="false" name="Turtle Sprint" ssNum="9" ssDist="16.77" average="50.31" distance="16.77" time="20" day="1" section="1" tcFrom="2 Turtle Sprint" tcTo="3 Regroup In"/>
+      <openrally:cap>90</openrally:cap>
+      <openrally:timecontrol/>
+      <openrally:dss/>
+    </extensions>
+  </wpt>
+
+  <!-- In the stage: a danger, no phone signal, and the opening crew's new note -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>18.02</openrally:distance>
+      <openrally:distance_partial>7.47</openrally:distance_partial>
+      <openrally:distance_regress>9.30</openrally:distance_regress>
+      <openrally:gravel_line top="1" bottom="2"/>
+      <openrally:in_ss/>
+      <openrally:ss_distance_regress>9.30</openrally:ss_distance_regress>
+      <openrally:cap>210</openrally:cap>
+      <openrally:newnote/>
+      <openrally:signal_strength alt="466">0</openrally:signal_strength>
+      <openrally:spectator_zone/>
+      <openrally:danger>3</openrally:danger>
+    </extensions>
+  </wpt>
+
+  <!-- The stage's flying finish -->
+  <wpt lat="0" lon="0">
+    <extensions>
+      <openrally:distance>27.32</openrally:distance>
+      <openrally:distance_partial>9.30</openrally:distance_partial>
+      <openrally:distance_regress>0.00</openrally:distance_regress>
+      <openrally:gravel_line top="2" bottom="0"/>
+      <openrally:in_ss/>
+      <openrally:ss_distance_regress>0.00</openrally:ss_distance_regress>
+      <openrally:signal_strength alt="362">3</openrally:signal_strength>
+      <openrally:ass/>
+      <openrally:tulip><![CDATA[data:image/png;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==]]></openrally:tulip>
+      <openrally:notes><![CDATA[data:image/png;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==]]></openrally:notes>
+    </extensions>
+  </wpt>
+</gpx>

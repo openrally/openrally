@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<!--
+  OpenRally for road rally (v1.0.3).
+
+  Road rally uses the same namespace as cross-country, and every cross-country element: this schema
+  includes ../cross-country/openrally.xsd and adds what a road rally roadbook needs on top. A road
+  rally file says so in its metadata with <format>road_rally</format>.
+
+  Distances are in the route's units (see "units"), like "distance".
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns="http://www.openrally.org/xmlschemas/GpxExtensions/v1.0.3"
+  attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.openrally.org/xmlschemas/GpxExtensions/v1.0.3">
+
+  <xs:include schemaLocation="../cross-country/openrally.xsd"/>
+
+  <!-- Every waypoint of a road rally file carries these three, after "distance". -->
+  <!-- The distance from the waypoint before, as printed: the difference of the two printed
+       "distance" values, so the two always agree. -->
+  <xs:element name="distance_partial" type="distanceType"/>
+  <!-- The distance left to the next section header (the countdown to the next control). -->
+  <xs:element name="distance_regress" type="distanceType"/>
+  <!-- The road surface drawn in the strip between the tulip and the notes, for the road leading
+       to this waypoint (top) and away from it (bottom): 0 tarmac, 1 gravel, 2 a white chevron. -->
+  <xs:element name="gravel_line" type="gravelLineType"/>
+
+  <!-- The waypoint is inside a special stage. Followed by "ss_distance_regress". -->
+  <xs:element name="in_ss" type="markerType"/>
+  <!-- In a special stage, the distance left to its end. -->
+  <xs:element name="ss_distance_regress" type="distanceType"/>
+
+  <!-- A section of the itinerary starts at this waypoint: a special stage, or a road section (a
+       transit) between two time controls. -->
+  <xs:element name="section_header" type="sectionHeaderType"/>
+
+  <!-- The mobile phone signal at this waypoint, as the roadbook prints it: 0 (none) to 3 (full),
+       for safety planning. "alt" is the waypoint's elevation, in meters. -->
+  <xs:element name="signal_strength" type="signalStrengthType"/>
+
+  <!-- data types -->
+  <xs:simpleType name="surfaceType">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="0"/>
+      <!-- tarmac -->
+      <xs:enumeration value="1"/>
+      <!-- gravel -->
+      <xs:enumeration value="2"/>
+      <!-- white chevron -->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="gravelLineType">
+    <xs:attribute type="surfaceType" name="top" use="required"/>
+    <xs:attribute type="surfaceType" name="bottom" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="signalStrengthType">
+    <xs:simpleContent>
+      <xs:extension base="signalLevelType">
+        <xs:attribute type="xs:integer" name="alt"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:simpleType name="signalLevelType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="3"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- A distance, or nothing where the roadbook has none. -->
+  <xs:simpleType name="optionalDistanceType">
+    <xs:union memberTypes="distanceType">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:length value="0"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+
+  <!-- Every attribute is written, empty where the roadbook leaves it blank. -->
+  <xs:complexType name="sectionHeaderType">
+    <!-- "true" for a road section (a transit), "false" for a special stage. -->
+    <xs:attribute type="xs:boolean" name="transit" use="required"/>
+    <!-- The stage's name. -->
+    <xs:attribute type="xs:string" name="name"/>
+    <!-- The stage's number, as the organiser writes it ("9", "A"). -->
+    <xs:attribute type="xs:string" name="ssNum"/>
+    <!-- The special stage's length. -->
+    <xs:attribute type="optionalDistanceType" name="ssDist"/>
+    <!-- The average speed the time allowed asks for over the section, in kph or mph. -->
+    <xs:attribute type="optionalDistanceType" name="average"/>
+    <!-- The section's length, from this header to the next. -->
+    <xs:attribute type="optionalDistanceType" name="distance"/>
+    <!-- The time allowed for the section, in minutes, as the organiser writes it ("30", "1:13"). -->
+    <xs:attribute type="xs:string" name="time"/>
+    <!-- The day and the section of the itinerary it belongs to. -->
+    <xs:attribute type="xs:string" name="day"/>
+    <xs:attribute type="xs:string" name="section"/>
+    <!-- The time controls it runs from and to: the control's number, a space, and its name
+         ("2 B", "4 Morton Cutoff"). -->
+    <xs:attribute type="xs:string" name="tcFrom"/>
+    <xs:attribute type="xs:string" name="tcTo"/>
+  </xs:complexType>
+
+</xs:schema>

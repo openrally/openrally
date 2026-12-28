@@ -8,6 +8,28 @@ OpenRally is a community standard for electronic exchange of rally information. 
 
 ## Release Notes:
 
+### v1.0.3:
+Every addition is optional, and files written for v1.0.2 still validate. The namespace stays
+`http://www.openrally.org/xmlschemas/GpxExtensions/v1.0.3`, which Rally Navigator already writes,
+so files already in use validate as they are.
+
+* Road rally schema: `road-rally/openrally.xsd`, with an example. It includes the cross-country
+  schema and adds `distance_partial`, `distance_regress`, `gravel_line`, `in_ss`,
+  `ss_distance_regress`, `section_header` and `signal_strength`
+* New route tags, in the metadata: `format` (`road_rally` or `cross_country`), `wide`,
+  `stage_info`, `fuel_range`, `elevation_profile`, `outofsequence_summary`
+* Control penalties: `<penalty control="wpm">900</penalty>`, in seconds, one per control on the waypoint
+* Zone controls: `regroup`, `service`, `flexi_service`, `tfz`, `parc_ferme` and `technical_zone`,
+  each `_in` and `_out`, on the time control at the zone's entrance or exit
+* Opening crew's road book marks: `modif` and `newnote`
+* `outofsequence` on a waypoint whose control zone overlaps one out of sequence
+* `dt` takes `time` (seconds allowed); `neutralization` takes `open` and `clear`; `wpp` takes `show`
+* Markers from roadbook icon libraries: `assistance`, `tyre_marking`, `radio`, `marshal`,
+  `parking`, `tow`, `tow_truck`, `user_notes`, `waiting_for_restart`, `stop_for_restart`,
+  `slow_zone`, `spectator_zone`, `chicane_left`, `chicane_right`, `virtual_chicane`,
+  `speed_limit_30`, `speed_limit_50`, `speed_limit_70`
+* `units` accepts `statute`, as documented; the misspelling `statue` is still accepted
+
 ### v1.0.2:
 * Added new marker tag "show_coordinates" to indicate that GPS coordinates should be displayed to competitors
 
@@ -62,7 +84,8 @@ It's true that XML *can* be more verbose than a binary format. However, once ima
 Authors of software which are consuming OpenRally GPX files should inspect the version of the schema specified in the GPX document. Parsing should be according to the version specified. We will implement http://semver.org versioning as of v1.0.0.
 
 ## Examples
-Check out cross-country/example.gpx and cross-country/openrally.xsd for the latest specification
+Check out cross-country/example.gpx and cross-country/openrally.xsd for the latest specification,
+and road-rally/example.gpx and road-rally/openrally.xsd for road rally
 
 ## Testing/validation
 Please test and validate using xmllint.
@@ -74,7 +97,14 @@ openrally.xsd validates
 ../common/gpx-strict.xsd validates
 test_wrapper.xsd validates
 example.gpx validates
+$ cd ../road-rally
+$ ./validate.sh
+openrally.xsd validates
+example.gpx validates
 ```
 
 ## What about road rally?
-OpenRally is still in it's early stages and most adopters have been in cross-country rally. We're hopeful to add more support for road rally as interest grows. For now, cross-country users should use OpenRally v1.0.2, and road rally please see https://github.com/openrally/openrally/tree/v0.3-DRAFT. 
+As of v1.0.3, road rally has its own schema, `road-rally/openrally.xsd`. It uses the same namespace
+and every cross-country element, and adds the distances, surfaces, special stages and section
+headers a road rally roadbook prints. A road rally file says `<format>road_rally</format>` in its
+metadata. See [road-rally/README.md](road-rally/README.md).
