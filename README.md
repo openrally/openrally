@@ -65,7 +65,7 @@ Authors of software which are consuming OpenRally GPX files should inspect the v
 Check out cross-country/example.gpx and cross-country/openrally.xsd for the latest specification
 
 ## Testing/validation
-Please test and validate using xmllint.
+Run the same checks as GitHub Actions with `xmllint` (provided by `libxml2-utils` on Ubuntu). Validation works offline using a local copy of [W3C's XML namespace schema](https://www.w3.org/2001/xml.xsd).
 
 ```
 $ cd cross-country
@@ -74,7 +74,21 @@ openrally.xsd validates
 ../common/gpx-strict.xsd validates
 test_wrapper.xsd validates
 example.gpx validates
+Invalid danger level rejected
 ```
+
+The script checks the schemas, compares the wrapper's OpenRally namespace with the schema, and validates the example. It then changes danger level 3 to 4 in a temporary copy and confirms the wrapper rejects it.
+
+## Publishing a release
+After merging the release changes, tag the current tip of the default branch (currently `master`). For example, a maintainer with the upstream repository configured as `origin` can run
+
+```sh
+git fetch origin master
+git tag v1.1.0 origin/master
+git push origin refs/tags/v1.1.0
+```
+
+Use the actual release version in place of `v1.1.0`. A new stable `vMAJOR.MINOR.PATCH` tag triggers validation. If the tagged commit is still the default branch tip when validation passes, GitHub Actions publishes a release with generated notes. Prerelease tags do not publish releases.
 
 ## What about road rally?
 OpenRally is still in it's early stages and most adopters have been in cross-country rally. We're hopeful to add more support for road rally as interest grows. For now, cross-country users should use OpenRally v1.0.2, and road rally please see https://github.com/openrally/openrally/tree/v0.3-DRAFT. 
